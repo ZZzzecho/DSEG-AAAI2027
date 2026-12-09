@@ -1,6 +1,8 @@
-# DSEG Last-Iterate Experiments
+# Last-Iterate Central Limit Theorems for Stochastic Extragradient with Variable Stepsize Scaling in Bilinear Saddle-Point Optimization
 
-This repository reproduces the numerical experiments in *Last-Iterate Central Limit Theorems for Stochastic Extragradient with Variable Stepsize Scaling in Bilinear Saddle-Point Optimization*. It covers Sections E.1–E.6 of the supplementary material, including Figures 1–6 and Table 1. The four-dimensional experiment also generates the covariance figure used in the main paper.
+The paper establishes last-iterate central limit theorems for stochastic extragradient with variable stepsize scaling in unconstrained bilinear saddle-point problems and characterizes the block structure of the asymptotic covariance.
+
+This repository reproduces the covariance figure in the main paper and the numerical experiments in Sections E.1–E.6 of the supplementary material (Figures 1–6 and Table 1).
 
 ## Installation
 
