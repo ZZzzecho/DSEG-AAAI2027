@@ -1,0 +1,111 @@
+{
+  "E1": {
+    "n": 100000,
+    "trajectories": 20000,
+    "diagonal_ks": 0.008030530646003342,
+    "empirical_real_covariance": [
+      [
+        0.7638308407450681,
+        0.012514663534222
+      ],
+      [
+        0.012514663534222,
+        0.7674350292306229
+      ]
+    ]
+  },
+  "E2": {
+    "n": 300000,
+    "trajectories": 8000,
+    "diagonal_ks": 0.011276927751545762,
+    "mean_random_direction_ks": 0.010496979462268508,
+    "max_random_direction_ks": 0.01964590358094853,
+    "repeated_entry_magnitude": 0.049752719295105725,
+    "distinct_entry_mean_magnitude": 0.0027093770788956077
+  },
+  "E3": {
+    "four_dimensional": [
+      {
+        "n": 1000000,
+        "replications": 200000,
+        "exact_relative_error": 0.035623862473758726,
+        "empirical_relative_error": 0.03519226615707704
+      },
+      {
+        "n": 100000000,
+        "replications": 200000,
+        "exact_relative_error": 0.011102265501426638,
+        "empirical_relative_error": 0.010845098696346842
+      }
+    ],
+    "repeated_eight": {
+      "n": 6000000,
+      "replications": 100000,
+      "exact_relative_error": 0.03950314201733241,
+      "empirical_relative_error": 0.04347777644267903,
+      "zero_entry_mean_magnitude": 0.0002102819768104875
+    },
+    "distinct_eight": {
+      "n": 6000000,
+      "replications": 100000,
+      "exact_relative_error": 0.04482565523529182,
+      "empirical_relative_error": 0.04840433044412065,
+      "zero_entry_mean_magnitude": 0.00020676194392041448
+    }
+  },
+  "E4": {
+    "square": {
+      "n": 1000000,
+      "replications": 50000,
+      "exact_relative_error": 0.025120169918554924,
+      "empirical_relative_error": 0.024421279937689628,
+      "distinct_entry_mean_magnitude": 0.0036508583630305604,
+      "repeated_entry_magnitude": 0.1469319986740186
+    },
+    "rectangular": {
+      "n": 1000000,
+      "replications": 100000,
+      "exact_relative_error": 0.038495392870963104,
+      "empirical_relative_error": 0.039961194406847804,
+      "distinct_entry_mean_magnitude": 0.0023785462645888483
+    }
+  },
+  "E5": {
+    "n": 2000000000,
+    "gaps": [
+      0.0,
+      0.001,
+      0.01,
+      0.05,
+      0.2
+    ],
+    "terminal_magnitudes": [
+      0.05943134739898165,
+      0.009902102967075707,
+      0.0009994707142267178,
+      0.00020003971646041693,
+      4.970026743123632e-05
+    ]
+  },
+  "E6": {
+    "trajectories": 5000,
+    "nominal_coverage": 0.95,
+    "coverage": [
+      {
+        "n": 1000,
+        "plugin": 0.934,
+        "true_limiting_covariance": 0.934
+      },
+      {
+        "n": 10000,
+        "plugin": 0.9416,
+        "true_limiting_covariance": 0.941
+      },
+      {
+        "n": 100000,
+        "plugin": 0.9476,
+        "true_limiting_covariance": 0.948
+      }
+    ]
+  }
+}
