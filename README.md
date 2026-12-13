@@ -64,3 +64,7 @@ limit evaluated in E.4.
 - [`reference_results.json`](reference_results.json) records selected full-run values for comparison. Small rounding differences can occur across numerical libraries and platforms. For E.4, the configuration records the orientation of the Gaussian factor used in the figures. Each run applies that orientation to the covariance it has just computed.
 
 The heatmaps display entries multiplied by 100. Figure 4 displays the average of the two real marginal blocks, $\operatorname{Re}(C)/2$. Covariance errors are relative Frobenius norms for the full real covariance unless otherwise indicated.
+
+## License
+
+The reproduction code in this repository is licensed under the [MIT License](LICENSE).
