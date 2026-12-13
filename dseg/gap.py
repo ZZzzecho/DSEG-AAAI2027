@@ -14,6 +14,8 @@ HORIZON = 2_000_000_000
 
 @njit(cache=True)
 def advance(start, stop, state):
+    # Appendix E.5: propagate only V_n(1, 2; delta) using the complex
+    # recursion. Eq. (11) gives the theoretical limit for each gap.
     sigmas = 2. + GAPS
     real = state.real.copy()
     imag = state.imag.copy()
@@ -32,6 +34,7 @@ def advance(start, stop, state):
 
 
 def covariance_curve(checkpoints):
+    # Appendix E.5 compares C_n = V_n / (eta_n / gamma_n) with its limit.
     state = np.zeros(len(GAPS), dtype=complex)
     previous = 0
     for n in checkpoints:

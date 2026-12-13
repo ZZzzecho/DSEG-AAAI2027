@@ -46,6 +46,7 @@ def simulate(npaths, times, seed, rho, eta0, gamma0, alpha, beta, n0):
                 ney = common * e0y + local * (2. * ((bits >> (j+5)) & 1) - 1.)
                 nux = common * u0x + local * (2. * ((bits >> (j+9)) & 1) - 1.)
                 nuy = common * u0y + local * (2. * ((bits >> (j+13)) & 1) - 1.)
+                # Eqs. (2a)–(2b) applied to the affine problem in Appendix E.6.
                 xhalf = x[j] - gamma * (sigmas[j] * y[j] + cx[j] + nex)
                 yhalf = y[j] - gamma * (-sigmas[j] * x[j] + cy[j] + ney)
                 update_x = sigmas[j] * yhalf + cx[j] + nux
@@ -61,6 +62,8 @@ def simulate(npaths, times, seed, rho, eta0, gamma0, alpha, beta, n0):
                     sumsq[j] += residual_x[j]**2 + residual_y[j]**2
             cross12 += residual_x[0] * residual_x[1] + residual_y[0] * residual_y[1]
             if k + 1 == times[idx]:
+                # Appendix E.6: center the update-oracle residuals and use
+                # divisor n to estimate the noise covariance on this path.
                 n = float(k + 1)
                 h11 = sumsq[0] / n - (sums[0, 0] / n)**2 - (sums[1, 0] / n)**2
                 h22 = sumsq[1] / n - (sums[0, 1] / n)**2 - (sums[1, 1] / n)**2
@@ -72,6 +75,8 @@ def simulate(npaths, times, seed, rho, eta0, gamma0, alpha, beta, n0):
 
 
 def coverage_table(paths, checkpoints):
+    # Appendix E.6, Table 1: compare plug-in and limiting-covariance intervals
+    # for the same saddle-point contrast on the same trajectories.
     values = simulate(paths, np.asarray(checkpoints, dtype=np.int64), SEED, **PARAMETERS)
     quantile = norm.ppf(.975)
     true_variance = (1. + PARAMETERS["rho"]) / 16.

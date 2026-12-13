@@ -60,6 +60,8 @@ def gaussian(name, quick):
 
 
 def path_experiment(name, output, quick):
+    # Appendices E.1 and E.2: assess Gaussianity using standardized
+    # projections as well as comparing covariances.
     config = CONFIGS[name]
     checkpoints = config["checkpoints"]
     if quick:
@@ -118,6 +120,8 @@ def orthogonal(dimension, seed):
 
 
 def projected(output, quick):
+    # Corollary 5.1 and Appendix E.4: the projected CLT uses the
+    # components associated with positive singular values.
     cases, summary = [], {}
     for name in ("square", "rectangular"):
         _, theory, draws, _, _, metrics = gaussian(name, quick)

@@ -2,7 +2,7 @@
 
 The paper establishes last-iterate central limit theorems for stochastic extragradient with variable stepsize scaling in unconstrained bilinear saddle-point problems and characterizes the block structure of the asymptotic covariance.
 
-This repository reproduces the covariance figure in the main paper and the numerical experiments in Sections E.1–E.6 of the supplementary material (Figures 1–6 and Table 1).
+This repository reproduces the covariance values used in the main paper and the numerical experiments in Sections E.1–E.6 of the supplementary material (Figures 1–6 and Table 1). The main paper's two-panel figure shows the theoretical and empirical x-marginal blocks at n = 10^8. The script generates the full covariance panels.
 
 ## Installation
 
@@ -11,6 +11,14 @@ Use Python 3.13 and install the dependencies in a virtual environment.
 ```bash
 python -m pip install -r requirements.txt
 ```
+
+## Computing environment
+
+The code runs on a CPU. The environment used to verify the quick reproduction
+of Sections E.1–E.6 was Windows 11 (64-bit, build 26300), an AMD Ryzen 7 7735U
+CPU (16 logical processors), and 15.31 GiB of physical memory reported by the OS.
+The verification used Python 3.13.12, NumPy 2.4.6, SciPy 1.18.1, Numba 0.68.1,
+and Matplotlib 3.11.2 with the Agg backend. The E.6 run used four Numba threads.
 
 ## Running the experiments
 
@@ -42,6 +50,12 @@ The default output directories are `outputs/quick/` and `outputs/full/`. Use `--
 | E.6 | 95% confidence intervals for a saddle-point contrast in an affine bilinear problem with known $B$ | 5,000 independent trajectories, evaluated at $10^3,10^4,10^5$ | `table_1_coverage.csv` |
 
 ## Implementation
+
+The DSEG exploration and update steps are Eqs. (2a)–(2b). Eqs. (5) and (9)
+give the recursions used for the scalar and bilinear cases, respectively, after
+the bilinear reduction is written in complex coordinates. Eqs. (11)–(12) give
+the limiting covariance used for comparison. Corollary 5.1 gives the projected
+limit evaluated in E.4.
 
 - [`experiments.json`](experiments.json) gives the spectra, initial states in the singular-vector basis, stepsize parameters at full precision, sample sizes, and random seeds for E.1–E.4. Stepsizes have the form $\eta_t=c_\eta(t+100)^{-1/2}$ and $\gamma_t=c_\gamma(t+100)^{-1/4}$ in these experiments.
 - [`dseg/moments.py`](dseg/moments.py) implements the finite-time mean, covariance, and pseudo-covariance recursions. E.1 and E.2 generate separate extrapolation and update noise at every iteration of each trajectory. E.3 and E.4 use independent draws from the finite-time Gaussian terminal law. Empirical covariance and pseudo-covariance use sample centering and divisor $R-1$.
