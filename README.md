@@ -4,7 +4,7 @@
 
 The paper establishes last-iterate central limit theorems for stochastic extragradient with variable stepsize scaling in unconstrained bilinear saddle-point problems and characterizes the block structure of the asymptotic covariance.
 
-This repository reproduces the covariance values used in the main paper and the numerical experiments in Sections E.1–E.6 of the supplementary material (Figures 1–6 and Table 1). The main paper's two-panel figure shows the theoretical and empirical x-marginal blocks at n = 10^8. The script generates the full covariance panels.
+This repository reproduces the covariance values used in the main paper and the numerical experiments in Sections E.1–E.6 of the supplementary material (Figures 1–6 and Table 1). The main paper's two-panel figure shows the theoretical and empirical x-marginal blocks at $n = 10^8$. The script generates the full covariance panels.
 
 ## Installation
 
@@ -44,11 +44,11 @@ The default output directories are `outputs/quick/` and `outputs/full/`. Use `--
 | Section | Setting | Horizon and sample count | Output |
 | --- | --- | --- | --- |
 | E.1 | Scalar DSEG with anisotropic Rademacher noise and initial state $(1,0)$ | 20,000 independent trajectories through $10^5$ | `figure_1_scalar.pdf` |
-| E.2 | $B=\operatorname{diag}(2,2,4)$, correlated Rademacher noise with $\rho=0.4$, and nonzero initial state | 8,000 independent trajectories through $3\times10^5$ | `figure_2_bilinear.pdf` |
+| E.2 | $B=\mathrm{diag}(2,2,4)$, correlated Rademacher noise with $\rho=0.4$, and nonzero initial state | 8,000 independent trajectories through $3\times10^5$ | `figure_2_bilinear.pdf` |
 | E.3 | Invertible four-dimensional matrix with a rotated repeated singular-value block and Gaussian noise | 200,000 independent Gaussian terminal draws at each of $10^6$ and $10^8$, plus the deterministic relative-error curve | `figure_3_complete_covariance.pdf`, `main_covariance.pdf`, `covariance_error_curve.csv` |
 | E.3 | Dimension eight with repeated or distinct singular values and proper equicorrelated Gaussian noise | 100,000 independent Gaussian terminal draws per setting at $6\times10^6$ | `figure_4_dimension_eight.pdf` |
 | E.4 | Rank-deficient square and rectangular matrices with proper Gaussian noise in the positive singular-vector basis | 50,000 and 100,000 independent projected Gaussian terminal draws at $10^6$, respectively | `figure_5_projected_covariance.pdf`, `geometry_square.npz`, `geometry_rectangular.npz` |
-| E.5 | Singular-value gaps $\delta\in\{0,0.001,0.01,0.05,0.2\}$ | Deterministic cross-covariance recursion through $2\times10^9$, with $H_{12}=0.4$ | `figure_6_small_gaps.pdf`, `small_gap_curve.csv` |
+| E.5 | Singular-value gaps $`\delta\in\{0,0.001,0.01,0.05,0.2\}`$ | Deterministic cross-covariance recursion through $2\times10^9$, with $H_{12}=0.4$ | `figure_6_small_gaps.pdf`, `small_gap_curve.csv` |
 | E.6 | 95% confidence intervals for a saddle-point contrast in an affine bilinear problem with known $B$ | 5,000 independent trajectories, evaluated at $10^3,10^4,10^5$ | `table_1_coverage.csv` |
 
 ## Implementation
@@ -65,7 +65,7 @@ limit evaluated in E.4.
 - [`dseg/coverage.py`](dseg/coverage.py) simulates the affine bilinear problem. Each plug-in interval estimates its directional variance from that trajectory's own update-oracle residuals, using divisor $n$. The benchmark uses the true limiting covariance. Both columns report empirical coverage at the same nominal level.
 - [`reference_results.json`](reference_results.json) records selected full-run values for comparison. Small rounding differences can occur across numerical libraries and platforms. For E.4, the configuration records the orientation of the Gaussian factor used in the figures. Each run applies that orientation to the covariance it has just computed.
 
-The heatmaps display entries multiplied by 100. Figure 4 displays the average of the two real marginal blocks, $\operatorname{Re}(C)/2$. Covariance errors are relative Frobenius norms for the full real covariance unless otherwise indicated.
+The heatmaps display entries multiplied by 100. Figure 4 displays the average of the two real marginal blocks, $\mathrm{Re}(C)/2$. Covariance errors are relative Frobenius norms for the full real covariance unless otherwise indicated.
 
 ## License
 
