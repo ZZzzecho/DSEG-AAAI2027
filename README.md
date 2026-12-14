@@ -1,6 +1,6 @@
 # Last-Iterate Central Limit Theorems for Stochastic Extragradient with Variable Stepsize Scaling in Bilinear Saddle-Point Optimization
 
-**[Read the full paper (PDF)](DSEG_AAAI27_full.pdf)**
+**[Read the full paper (arXiv:2612.18494)](https://arxiv.org/abs/2612.18494)**
 
 The paper establishes last-iterate central limit theorems for stochastic extragradient with variable stepsize scaling in unconstrained bilinear saddle-point problems and characterizes the block structure of the asymptotic covariance.
 
